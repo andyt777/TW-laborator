@@ -3,3 +3,8 @@ Thumbs.db
 .DS_Store
 .vscode/
 node_modules/
+
+# Laboratorul 4: setul mare se regenerează cu node genereaza.js
+app/db-mare.json
+# capturile Playwright
+.playwright-mcp/

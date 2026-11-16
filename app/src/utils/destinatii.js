@@ -1,37 +1,15 @@
-// ===== Exercițiul 1 =====
-
-// transformare: numele orașelor
-export const getOrase = (list) => list.map((d) => d.oras)
-
-// selectare: destinațiile nevizitate
 export const getNevizitate = (list) => list.filter((d) => !d.vizitat)
 
-// agregare: suma zilelor
-export const totalZile = (list) =>
-  list.reduce((total, d) => total + d.zile, 0)
-
-// un rând de text pentru o singură destinație
-export const formatDestinatie = ({ oras, tara, zile, vizitat }) =>
-  `${vizitat ? '[x]' : '[ ]'} ${oras}, ${tara} (${zile} zile)`
-
-// grupare: câte destinații are fiecare țară
-export const numarPeTara = (list) =>
-  list.reduce((acc, { tara }) =>
-    ({ ...acc, [tara]: (acc[tara] ?? 0) + 1 }), {})
-
-// ordonare descrescătoare după zile, pe o copie
-export const sortDupaZile = (list) =>
-  [...list].sort((a, b) => b.zile - a.zile)
-
-// ===== Exercițiul 2 =====
+export const totalZile = (list) => list.reduce((total, d) => total + d.zile, 0)
 
 export const marcheazaVizitat = (list, id) =>
-  list.map((d) =>
-    d.id === id
-      ? { ...d, vizitat: !d.vizitat } // element nou
-      : d,                            // element refolosit
-  )
+  list.map((d) => (d.id === id ? { ...d, vizitat: !d.vizitat } : d))
 
-export const adaugaDestinatie = (list, d) => [...list, d]
+export const adaugaDestinatie = (list, destinatie) => [...list, destinatie]
 
+// acordul numeralului: de la 20 în sus apare „de” (18 zile, dar 21 de zile)
+export const nr = (n, cuvant) =>
+  (n % 100 >= 20 ? `${n} de ${cuvant}` : `${n} ${cuvant}`)
+
+// în plus față de anexa A: folosită de butonul „Șterge” din lucrarea 3
 export const stergeDestinatie = (list, id) => list.filter((d) => d.id !== id)
