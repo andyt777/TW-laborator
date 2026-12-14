@@ -6,5 +6,7 @@ node_modules/
 
 # Laboratorul 4: setul mare se regenerează cu node genereaza.js
 app/db-mare.json
+# Laboratorul 5: fișierul cu parola bazei nu se publică
+.env
 # capturile Playwright
 .playwright-mcp/

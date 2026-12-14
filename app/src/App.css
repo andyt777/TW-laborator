@@ -163,29 +163,15 @@ button:disabled {
   color: #6b7280;
 }
 
-/* ===== Ex. 5c: paginarea ===== */
-
-.paginare {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 1.2rem;
-  color: #4b5563;
-}
-
-/* ===== Ex. 4: panoul de statistici, varianta corectată ===== */
+/* ===== panoul de statistici (L4 Ex. 4, varianta corectată; L5: cifre din SQL) ===== */
 
 .panou {
   margin-bottom: 1.4rem;
   padding: 0.9rem 1rem;
   border: 1px solid #d8dbe0;
-  /* (6) era „10”, fără unitate: valoare invalidă, declarația se ignora */
   border-radius: 10px;
 }
 
-/* (7) o a doua regulă „.panou h2 { margin: 0; }”, scrisă mai jos, anula
-   margin-bottom de aici; a fost ștearsă */
 .panou h2 {
   margin: 0 0 0.6rem 0;
   font-size: 1.1rem;
@@ -209,4 +195,8 @@ button:disabled {
   padding-left: 1.1rem;
   color: #4b5563;
   font-size: 0.95rem;
+}
+
+.panou .panou-tara {
+  width: 120px;
 }

@@ -1,5 +1,5 @@
-// Ex. 5: pe durata măsurătorilor cu db-mare.json, portul se schimbă temporar în 3002
-const API_URL = 'http://localhost:3001'
+// L5, Ex. 3b: datele vin acum de la serverul Express, nu de la json-server
+const API_URL = 'http://localhost:3000/api'
 
 // toate cererile verifică răspunsul la fel: un status de eroare oprește execuția
 async function citesteRaspuns(response) {
@@ -9,10 +9,9 @@ async function citesteRaspuns(response) {
   return response.json()
 }
 
-// Ex. 1a, modificată la Ex. 5c: cere o singură pagină și întoarce obiectul primit
-// { first, prev, next, last, pages, items, data: [...] }, nu doar lista
-export async function getDestinatii(pagina = 1) {
-  const response = await fetch(`${API_URL}/destinatii?_page=${pagina}&_per_page=20`)
+// L5: ruta GET /api/destinatii întoarce un tablou simplu, fără paginare
+export async function getDestinatii() {
+  const response = await fetch(`${API_URL}/destinatii`)
   return citesteRaspuns(response)
 }
 

@@ -7,6 +7,7 @@ import Rezumat from './components/Rezumat.jsx'
 import FormularDestinatie from './components/FormularDestinatie.jsx'
 import Cautare from './components/Cautare.jsx'
 import ListaDestinatii from './components/ListaDestinatii.jsx'
+import PanouStatistici from './components/PanouStatistici.jsx'
 import './App.css'
 
 export default function App() {
@@ -23,23 +24,18 @@ export default function App() {
   // Ex. 3a: textul căutat
   const [cautare, setCautare] = useState('')
 
-  // Ex. 5c: paginarea
-  const [pagina, setPagina] = useState(1)
-  const [totalPagini, setTotalPagini] = useState(1)
-
   useEffect(() => {
-    // dacă pagina se schimbă înainte să vină răspunsul, răspunsul vechi se ignoră
+    // dacă componenta dispare înainte să vină răspunsul, răspunsul se ignoră
     let ignorat = false
 
     async function incarca() {
       setIncarcare(true)
       setEroare(null)
       try {
-        const rezultat = await getDestinatii(pagina)
+        // L5: serverul Express întoarce un tablou simplu, fără paginare
+        const lista = await getDestinatii()
         if (ignorat) return
-        // răspunsul paginat este un obiect: lista e în rezultat.data
-        setDestinatii(rezultat.data)
-        setTotalPagini(Math.max(1, rezultat.pages))
+        setDestinatii(lista)
       } catch (error) {
         if (!ignorat) setEroare(error.message)
       } finally {
@@ -52,7 +48,7 @@ export default function App() {
     return () => {
       ignorat = true
     }
-  }, [pagina])
+  }, [])
 
   // Ex. 1c: întâi serverul, apoi starea, cu obiectul întors de server
   async function handleToggle(id) {
@@ -150,22 +146,9 @@ export default function App() {
       <FormularDestinatie onAdd={handleAdd} seTrimite={seTrimite} />
       {eroareActiune && <p className="stare eroare">{eroareActiune}</p>}
       <Cautare valoare={cautare} onChange={setCautare} />
+      {/* L5: cifrele panoului vin de la /api/statistici, calculate în SQL */}
+      <PanouStatistici />
       {continut}
-      {totalPagini > 1 && (
-        <nav className="paginare">
-          <button type="button" disabled={pagina === 1} onClick={() => setPagina(pagina - 1)}>
-            Înapoi
-          </button>
-          <span>pagina {pagina} din {totalPagini}</span>
-          <button
-            type="button"
-            disabled={pagina === totalPagini}
-            onClick={() => setPagina(pagina + 1)}
-          >
-            Înainte
-          </button>
-        </nav>
-      )}
     </main>
   )
 }
